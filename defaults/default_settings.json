@@ -1,0 +1,20 @@
+{
+  "defaultLocale": "en",
+  "theme": "system",
+  "rootFontSize": 16,
+  "hiddenEngines": [],
+  "previewSize": null,
+  "framePickerSize": null,
+  "expanded": {
+    "fileInformation": false,
+    "exifInformation": false,
+    "fileOperations": false,
+    "imageOperations": false,
+    "searchEngines": true
+  },
+  "resizeAspectLock": true,
+  "duplicateThresholds": {
+    "phash": 8,
+    "dhash": 6
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "tineye",
+  "name": "TinEye",
+  "host": "tineye.com",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "exact-match"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://tineye.com/",
+  "enabled": true,
+  "order": 40,
+  "icon": "tineye.svg",
+  "urlTemplate": "https://www.tineye.com/search?url={url}"
+}

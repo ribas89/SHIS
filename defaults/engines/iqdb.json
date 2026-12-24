@@ -1,0 +1,18 @@
+{
+  "id": "iqdb",
+  "name": "IQDB",
+  "host": "iqdb.org",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "art-similar"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://iqdb.org/",
+  "enabled": true,
+  "order": 80,
+  "icon": "iqdb.svg",
+  "urlTemplate": "https://iqdb.org/?url={url}"
+}

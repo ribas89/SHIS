@@ -1,0 +1,18 @@
+{
+  "id": "tracemoe",
+  "name": "TraceMoe",
+  "host": "trace.moe",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "anime-frame"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://trace.moe/",
+  "enabled": true,
+  "order": 70,
+  "icon": "tracemoe.svg",
+  "urlTemplate": "https://trace.moe/?url={url}"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "iqdb_danbooru",
+  "name": "IQDB Danbooru",
+  "host": "danbooru.iqdb.org",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "art-similar"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://danbooru.iqdb.org/",
+  "enabled": true,
+  "order": 90,
+  "icon": "danbooru.svg",
+  "urlTemplate": "https://danbooru.iqdb.org/?url={url}"
+}

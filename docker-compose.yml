@@ -1,0 +1,31 @@
+services:
+  imgs:
+    container_name: imgs
+    image: imgs:local
+    build: .
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file:
+      - ./.env
+    volumes:
+      - ./config:/config
+      # Media volume is only written when STORAGE_BACKEND=disk.
+      - imgs_uploads:/data/uploads
+    dns:
+      - 172.27.0.1
+    networks:
+      traefiknet:
+        ipv4_address: ${APP_BIND_IP}
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefiknet
+      - traefik.http.routers.imgs.rule=Host(`imgs.ribas.lab`) || Host(`imgs.rlocal.qzz.io`)
+      - traefik.http.routers.imgs.service=imgs
+      - traefik.http.services.imgs.loadbalancer.server.url=http://${APP_BIND_IP}:${APP_PORT}
+
+networks:
+  traefiknet:
+    external: true
+
+volumes:
+  imgs_uploads:

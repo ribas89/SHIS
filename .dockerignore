@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+uploads
+*.zip
+*.7z
+node_modules
+
+/config/

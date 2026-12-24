@@ -1,0 +1,18 @@
+{
+  "id": "iqdb_gelbooru",
+  "name": "IQDB Gelbooru",
+  "host": "gelbooru.iqdb.org",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "art-similar"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://gelbooru.iqdb.org/",
+  "enabled": true,
+  "order": 100,
+  "icon": "gelbooru.svg",
+  "urlTemplate": "https://gelbooru.iqdb.org/?url={url}"
+}

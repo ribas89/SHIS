@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="dark">
+<head>
+    <meta name="description" content="SHIS: Self-Hosted Image Search. Self-hosted reverse image search and image metadata tools.">
+    <link rel="icon" type="image/svg+xml" href="./assets/shis-logo.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; frame-src 'self' https://www.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'self';">
+    <script src="./theme-init.js?v=1.8.99"></script>
+    <title>SHIS: Self-Hosted Image Search</title>
+    <link rel="stylesheet" href="./assets/bootstrap.min.css?v=1.8.99">
+    <link rel="stylesheet" href="./assets/bootstrap-icons.min.css?v=1.8.99">
+    <link rel="stylesheet" href="./app.css?v=1.8.99">
+    <link rel="stylesheet" href="./accessibility.css?v=1.8.99">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <div class="workspace-shell">
+    <header class="header" aria-label="SHIS application header">
+        <div class="header-top" aria-hidden="true"></div>
+        <div class="header-middle">
+            <div class="logo header-brand" aria-label="SHIS: Self-Hosted Image Search">
+                <img class="logo-icon" src="./assets/shis-logo.svg" alt="" aria-hidden="true">
+                <div class="brand-copy">
+                    <h1>SHIS</h1>
+                    <p class="brand-description">Self-Hosted Image Search</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" id="settingsBtn" aria-label="Settings" aria-controls="panel" aria-expanded="false" aria-haspopup="dialog" data-i18n-aria-label="nav.settings"><i class="bi bi-gear" aria-hidden="true"></i></button>
+            </div>
+        </div>
+        <div class="header-progress" id="headerProgress" data-mode="idle" aria-hidden="true">
+            <span class="header-progress-fill"></span>
+        </div>
+    </header>
+
+    <main class="main no-image" id="mainContent" tabindex="-1">
+        <section class="intake-column" aria-label="File intake and dispatch" data-i18n-aria-label="intake.label">
+
+        
+        <div class="preview-status-card" id="previewStatusCard" hidden>
+                <div class="workflow-stage" id="uploadFeedback" data-state="empty" role="status" aria-live="polite">
+                    <span class="workflow-stage-icon" aria-hidden="true"><i class="bi bi-cloud-arrow-up" id="uploadFeedbackIcon"></i></span>
+                    <div class="workflow-stage-copy">
+                        <div class="workflow-stage-heading-row">
+                            <strong class="workflow-stage-title" id="uploadFeedbackTitle" data-i18n="stage.emptyTitle">Ready for a file</strong>
+                        </div>
+                        <span class="workflow-stage-description" id="uploadFeedbackText" hidden></span>
+                    <div class="workflow-stage-progress" id="frameFeedbackProgress" role="progressbar" aria-label="Frame selection progress" data-i18n-aria-label="video.feedback.progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="frameFeedbackProgressFill"></span></div>
+                    </div>
+                </div>
+                <button class="action-btn primary feedback-frame-select" id="feedbackSelectFrameBtn" type="button" disabled hidden><i class="bi bi-film" aria-hidden="true"></i><span data-i18n="preprocess.selectFrame">Select Frame</span></button>
+                <div class="feedback-exif-controls" hidden>
+                    <div class="exif-summary-row" id="exifSummary"></div>
+                </div>
+            </div>
+        <div class="frame-seek-card" id="videoFrameControls" hidden>
+            <label class="visually-hidden" for="videoSeek" data-i18n="video.seek">Video position</label>
+            <input class="video-frame-seek" id="videoSeek" type="range" min="0" max="1" step="0.01" value="0">
+        </div>
+        <div class="frame-seek-card" id="gifFrameControls" hidden>
+            <label class="visually-hidden" for="gifSeek" data-i18n="gif.seek">GIF frame</label>
+            <input class="video-frame-seek" id="gifSeek" type="range" min="0" max="0" step="1" value="0" disabled>
+        </div>
+
+        <div class="drop-zone" id="dropZone" role="region" aria-label="Image and video upload area" data-i18n-aria-label="drop.label">
+            <div class="drop-content">
+                <button class="drop-icon" id="chooseFileBtn" type="button" aria-label="Choose image or video files" data-i18n-aria-label="file.choose"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i></button>
+                <h2 class="drop-title" data-i18n="drop.title">Paste or Drop an image or video</h2>
+<div class="drop-methods">
+                    <button type="button" class="drop-method" id="pasteClipboardBtn" aria-label="Paste an image or URL from the clipboard" data-i18n-aria-label="paste.button"><i class="bi bi-clipboard" aria-hidden="true"></i><span data-i18n="drop.clipboard">Clipboard</span></button>
+                    <button type="button" class="drop-method camera-btn" id="cameraBtn" aria-label="Take Photo" data-i18n-aria-label="camera.open"><i class="bi bi-camera" aria-hidden="true"></i><span data-i18n="drop.camera">Take Photo</span></button>
+                </div>
+            </div>
+
+            <div class="video-frame-picker" id="videoFramePicker" hidden>
+                <button class="preview-close-btn" id="closeVideoPreviewBtn" type="button" aria-label="Close preview" data-i18n-aria-label="preview.close" title="Close preview" data-i18n-title="preview.close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                <div class="preview-resize-handle frame-picker-resize-handle" id="videoFrameResizeHandle" role="separator" aria-orientation="vertical" aria-label="Resize preview" aria-valuemin="260" aria-valuemax="1200" title="Drag to resize preview" tabindex="0" data-i18n-aria-label="preview.resize" data-i18n-title="preview.resize"></div>
+                <video class="video-frame-player" id="videoPreview" playsinline controls preload="metadata" aria-label="Video preview" data-i18n-aria-label="video.preview"></video>
+            </div>
+            <div class="gif-frame-picker" id="gifFramePicker" hidden>
+                <button class="preview-close-btn" id="closeGifPreviewBtn" type="button" aria-label="Close preview" data-i18n-aria-label="preview.close" title="Close preview" data-i18n-title="preview.close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                <div class="preview-resize-handle frame-picker-resize-handle" id="gifFrameResizeHandle" role="separator" aria-orientation="vertical" aria-label="Resize preview" aria-valuemin="260" aria-valuemax="1200" title="Drag to resize preview" tabindex="0" data-i18n-aria-label="preview.resize" data-i18n-title="preview.resize"></div>
+                <canvas class="gif-frame-canvas" id="gifFrameCanvas" aria-label="Selected GIF frame preview" data-i18n-aria-label="gif.preview"></canvas>
+            </div>
+            <div class="preview-container">
+                    <div class="preview-image-wrap">
+                    <button class="preview-close-btn" id="closePreviewBtn" type="button" aria-label="Close preview" data-i18n-aria-label="preview.close" title="Close preview" data-i18n-title="preview.close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                    <div class="preview-resize-handle" id="previewResizeHandle" role="separator" aria-orientation="vertical" aria-label="Resize image preview" aria-valuemin="260" aria-valuemax="1200" title="Drag to resize the preview" tabindex="0" data-i18n-aria-label="preview.resize" data-i18n-title="preview.resize"></div>
+                    <img class="preview-image" id="previewImage" alt="Selected image preview" data-i18n-alt="preview.alt">
+                    <canvas class="roi-canvas" id="roiCanvas" role="region" tabindex="0" aria-label="Image region selector" data-i18n-aria-label="roi.label" aria-describedby="roiInstructions" hidden></canvas>
+                    <span class="visually-hidden" id="roiInstructions" data-i18n="roi.instructions">Drag to select. With a keyboard, use arrow keys to move the selection, Shift plus arrow keys to resize it, Enter to apply, or Escape to cancel.</span>
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+        <div class="image-data-panel" id="imageDataPanel" hidden>
+            <section class="image-data-section" id="imageInfoSection" aria-labelledby="imageDataHeading">
+                <div class="image-data-heading-row">
+                    <h2 class="image-data-heading" id="imageDataHeading"><button class="info-toggle-btn accordion-header" id="imageInfoToggleBtn" type="button" aria-controls="imageInfoDetails" aria-expanded="false">
+                        <span class="accordion-title"><i class="bi bi-card-list" aria-hidden="true"></i><span data-i18n="preprocess.dataHeading">File information</span><span class="section-field-count" id="imageInfoFieldCount"></span></span>
+                        <i class="bi bi-chevron-down accordion-chevron" aria-hidden="true"></i>
+                    </button></h2>
+                </div>
+                <div class="image-info-details" id="imageInfoDetails" hidden>
+                    <div class="hash-grid" id="hashGrid"></div>
+                    <div class="file-metadata" id="fileMetadata"></div>
+                </div>
+            </section>
+
+            <section class="exif-section" aria-labelledby="exifHeading" hidden>
+                <div class="exif-heading-row">
+                    <h2 class="image-data-heading" id="exifHeading"><button class="info-toggle-btn accordion-header" id="exifToggleBtn" type="button" aria-controls="exifDetails" aria-expanded="false">
+                        <span class="accordion-title"><i class="bi bi-camera" aria-hidden="true"></i>
+                        <span data-i18n="exif.heading">EXIF information</span>
+                        <span class="section-field-count" id="exifFieldCount"></span></span>
+                        <i class="bi bi-chevron-down accordion-chevron" aria-hidden="true"></i>
+                    </button></h2>
+                </div>
+                <div class="exif-details" id="exifDetails" hidden>
+                    <div class="exif-info" id="exifInfo" aria-live="polite">
+                        <p class="exif-empty" data-i18n="exif.empty">Load an image to inspect its EXIF metadata.</p>
+                    </div>
+                    <section class="gps-map-section" id="gpsMapSection" aria-labelledby="gpsMapHeading" hidden>
+                        <div class="gps-map-header">
+                            <h2 class="image-data-heading" id="gpsMapHeading">
+                                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                <span data-i18n="exif.gpsMapHeading">GPS location</span>
+                            </h2>
+                            <a class="gps-map-open-link" id="gpsMapOpenLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="exif.gpsMapOpen">Open in Google Maps</a>
+                        </div>
+                        <div class="gps-map-coordinates" id="gpsMapCoordinates"></div>
+                        <div class="gps-map-frame">
+                            <iframe id="gpsMapFrame" title="Map showing the GPS coordinates embedded in this image" data-i18n-title="exif.gpsMapTitle"
+                                loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        </div>
+                        <div class="gps-map-attribution">
+                            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <div class="batch-strip" id="batchStrip" role="list" aria-label="Image batch" data-i18n-aria-label="batch.heading"></div>
+            <section class="duplicate-review" id="duplicateReview" aria-labelledby="duplicateHeading" hidden>
+                <div class="duplicate-review-header">
+                    <h2 id="duplicateHeading" class="duplicate-heading" data-i18n="duplicates.heading">Probable duplicate review</h2>
+                    <label><span data-i18n="duplicates.phash">pHash distance</span> <input id="phashThreshold" type="number" min="0" max="16" value="8"></label>
+                    <label><span data-i18n="duplicates.dhash">dHash distance</span> <input id="dhashThreshold" type="number" min="0" max="16" value="6"></label>
+                    <button class="utility-btn" id="recheckDuplicatesBtn" type="button"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span data-i18n="duplicates.recheck">Recheck</span></button>
+                </div>
+                <p data-i18n="duplicates.advisory">Advisory only: visual similarity is not identity or authenticity proof. Nothing is removed or deselected.</p>
+                <div id="duplicateGroups" role="list"></div>
+            </section>
+        </div>
+
+        <section class="dispatch-panel" id="dispatchPanel" aria-labelledby="dispatchHeading" hidden>
+            <div class="dispatch-header">
+                <div>
+                    <h2 id="dispatchHeading" class="dispatch-heading"><i class="bi bi-send" aria-hidden="true"></i><span data-i18n="dispatch.heading">Engine dispatch queue</span></h2>
+                    <div class="dispatch-status" id="dispatchSummary" data-i18n="dispatch.empty">Nothing queued</div>
+                </div>
+                <button class="action-btn primary" id="openQueuedBtn" type="button"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span data-i18n="dispatch.open">Open queued engines</span></button>
+            </div>
+            <div class="dispatch-list" id="dispatchList" role="list"></div>
+        </section>
+        </section>
+
+        <aside class="control-rail" aria-label="Search configuration" data-i18n-aria-label="rail.label" hidden>
+        <section class="file-operations" id="fileOperations" hidden aria-labelledby="fileOperationsHeading">
+                <div class="file-operations-heading">
+                    <h2 id="fileOperationsHeading"><button class="info-toggle-btn accordion-header" id="fileOperationsToggleBtn" type="button" aria-controls="fileOperationsContent" aria-expanded="false">
+                        <span class="accordion-title"><i class="bi bi-folder2-open" aria-hidden="true"></i><span data-i18n="file.operationsHeading">File operations</span></span>
+                        <i class="bi bi-chevron-down accordion-chevron" aria-hidden="true"></i>
+                    </button></h2>
+                </div>
+                <div class="file-operations-actions" id="fileOperationsContent" hidden role="group" aria-labelledby="fileOperationsHeading">
+                    <a class="action-btn file-operation-btn" id="imageLink" target="_blank" rel="noopener noreferrer" hidden><i class="bi bi-link-45deg" aria-hidden="true"></i><span data-i18n="action.imageLink">Image Link</span></a>
+                    <button class="action-btn file-operation-btn" id="downloadBtn" type="button" disabled><i class="bi bi-download" aria-hidden="true"></i><span data-i18n="action.download">Download</span></button>
+                    
+                </div>
+            </section>
+            <div class="image-controls" id="imageControls" hidden>
+                <div class="utility-panel">
+                    <section class="preprocess-section" aria-labelledby="preprocessHeading">
+                        <div class="preprocess-heading-row">
+                            <h2 class="utility-label" id="preprocessHeading"><button class="info-toggle-btn accordion-header" id="imageOperationsToggleBtn" type="button" aria-controls="imageOperationsContent" aria-expanded="false">
+                                <span class="accordion-title"><i class="bi bi-sliders" aria-hidden="true"></i><span data-i18n="preprocess.heading">Image operations</span></span>
+                                <i class="bi bi-chevron-down accordion-chevron" aria-hidden="true"></i>
+                            </button></h2>
+                        </div>
+                        <div class="image-operations-content" id="imageOperationsContent" hidden>
+                        <div class="preprocess-groups">
+                            <div class="preprocess-tools" aria-label="Image editing operations">
+                                <button class="action-btn" id="rotateBtn" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span data-i18n="preprocess.rotate">Rotate 90</span></button>
+                                <button class="action-btn" id="cropBtn" type="button"><i class="bi bi-crop" aria-hidden="true"></i><span data-i18n="preprocess.crop">Center Crop</span></button>
+                                <button class="action-btn" id="trimBtn" type="button"><i class="bi bi-scissors" aria-hidden="true"></i><span data-i18n="preprocess.trim">Trim Bottom</span></button>
+                                <button class="action-btn" id="roiBtn" type="button"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i><span data-i18n="preprocess.roi">Select Region</span></button>
+                                <button class="action-btn" id="flipHorizontalBtn" type="button"><i class="bi bi-symmetry-vertical" aria-hidden="true"></i><span data-i18n="preprocess.flipHorizontal">Flip Horizontal</span></button>
+                                <button class="action-btn" id="flipVerticalBtn" type="button"><i class="bi bi-symmetry-horizontal" aria-hidden="true"></i><span data-i18n="preprocess.flipVertical">Flip Vertical</span></button>
+                                <button class="action-btn" id="resizeImageBtn" type="button"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i><span data-i18n="preprocess.resize">Resize</span></button>
+                            </div>
+                            <div class="preprocess-history" aria-label="Undo, reset, and redo">
+                                <button class="action-btn" id="undoPreprocessBtn" type="button" disabled><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span data-i18n="preprocess.undo">Undo</span></button>
+                                <button class="action-btn" id="resetImageBtn" type="button" disabled><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span data-i18n="preprocess.reset">Reset</span></button>
+                                <button class="action-btn" id="redoPreprocessBtn" type="button" disabled><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span data-i18n="preprocess.redo">Redo</span></button>
+                            </div>
+                            <div class="preprocess-recipes" aria-label="Import or save image operations">
+                                <button class="action-btn" id="importOperationsBtn" type="button" title="Import an image operations sequence" data-i18n-title="preprocess.importTitle" disabled><i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i><span data-i18n="preprocess.import">Import sequence</span></button>
+                                <button class="action-btn" id="saveOperationsBtn" type="button" title="Save the current image operations as a sequence" data-i18n-title="preprocess.saveTitle" disabled><i class="bi bi-floppy" aria-hidden="true"></i><span data-i18n="preprocess.save">Save sequence</span></button>
+                                <input id="operationsInput" type="file" accept=".json,application/json" hidden>
+                            </div>
+                        </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <section class="engine-picker" id="enginePicker" aria-labelledby="engineHeading" hidden>
+                <div class="engine-picker-heading">
+                    <h2 id="engineHeading"><button class="info-toggle-btn accordion-header" id="enginePickerToggleBtn" type="button" aria-controls="enginePickerContent" aria-expanded="true">
+                        <span class="accordion-title"><i class="bi bi-search" aria-hidden="true"></i><span data-i18n="engines.summary">Search engines</span></span>
+                        <i class="bi bi-chevron-up accordion-chevron" aria-hidden="true"></i>
+                    </button></h2>
+                </div>
+                <div class="engine-picker-content" id="enginePickerContent">
+                    <div class="engines-bar"></div>
+                    <p id="engineEmpty" data-i18n="engine.empty" hidden>No search engines configured.</p>
+                </div>
+            </section>
+        </aside>
+    </main>
+    </div>
+
+    <dialog class="resize-dialog" id="resizeDialog" aria-labelledby="resizeDialogTitle" aria-describedby="resizeDialogDescription">
+        <form id="resizeForm" novalidate>
+            <div class="resize-dialog-heading">
+                <div>
+                    <h2 id="resizeDialogTitle" data-i18n="preprocess.resize">Resize</h2>
+                    <p id="resizeDialogDescription" data-i18n="preprocess.resizeDescription">Set the output dimensions in pixels.</p>
+                </div>
+                <button class="utility-btn" type="button" id="closeResizeDialogBtn" aria-label="Close resize dialog"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            </div>
+            <div class="resize-dialog-fields">
+                <label for="resizeWidthInput"><span data-i18n="preprocess.width">Width</span><input id="resizeWidthInput" type="number" min="1" max="16384" step="1" aria-describedby="resizeDialogError" required></label>
+                <label for="resizeHeightInput"><span data-i18n="preprocess.height">Height</span><input id="resizeHeightInput" type="number" min="1" max="16384" step="1" aria-describedby="resizeDialogError" required></label>
+            </div>
+            <label class="resize-lock-label" for="resizeAspectLock"><input id="resizeAspectLock" type="checkbox" checked><span data-i18n="preprocess.lockAspect">Lock aspect ratio</span></label>
+            <p class="resize-dialog-error" id="resizeDialogError" role="alert" hidden></p>
+            <div class="resize-dialog-actions">
+                <button class="action-btn" type="button" id="cancelResizeDialogBtn" data-i18n="action.cancel">Cancel</button>
+                <button class="action-btn primary" type="submit" data-i18n="preprocess.applyResize">Apply resize</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="status-bar" id="statusBar" role="status" aria-live="polite" aria-busy="false">
+        <div class="spinner"></div>
+        <span class="status-text" id="statusText" data-i18n="status.processing">Processing…</span>
+        <button class="utility-btn" id="cancelOperationBtn" type="button" hidden><i class="bi bi-x-circle" aria-hidden="true"></i><span data-i18n="action.cancel">Cancel</span></button>
+        <div class="progress-bar initially-hidden" id="progressBar" role="progressbar" aria-label="File processing progress" data-i18n-aria-label="status.progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="settingsHeading" aria-hidden="true" inert>
+        <div class="panel-header">
+            <h2 id="settingsHeading"><i class="bi bi-gear" aria-hidden="true"></i><span data-i18n="settings.heading">Settings</span></h2>
+            <button class="panel-close" id="panelClose" type="button" aria-label="Close settings" data-i18n-aria-label="settings.close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="panel-content">
+            <div class="settings-section">
+                <h3 class="settings-section-title"><i class="bi bi-sliders" aria-hidden="true"></i><span data-i18n="settings.section">Settings</span></h3>
+                <div class="settings-row">
+                    <label class="settings-label" for="localeSelect" data-i18n="settings.language">Language</label>
+                    <select class="locale-select" id="localeSelect" dir="ltr"></select>
+                </div>
+                <div class="settings-row">
+                    <label class="settings-label" for="themeSelect" data-i18n="settings.theme">Appearance</label>
+                    <select class="locale-select" id="themeSelect" dir="ltr" aria-label="Appearance" data-i18n-aria-label="settings.theme">
+                        <option value="system" data-i18n="theme.system">System</option>
+                        <option value="light" data-i18n="theme.light">Light</option>
+                        <option value="dark" data-i18n="theme.dark">Dark</option>
+                    </select>
+                </div>
+                <div class="settings-row settings-font-size-row">
+                    <label class="settings-label" id="rootFontSizeLabel" for="rootFontSizeInput" data-i18n="settings.fontSize">Interface size</label>
+                    <div class="settings-font-size-control" id="rootFontSizeControl">
+                        <button type="button" class="font-size-step" id="rootFontSizeDecrease" aria-labelledby="rootFontSizeMinusSymbol rootFontSizeLabel"><span id="rootFontSizeMinusSymbol">−</span></button>
+                        <input class="font-size-input" type="number" id="rootFontSizeInput" min="1" step="1" value="16" required inputmode="numeric" enterkeyhint="done" dir="ltr">
+                        <button type="button" class="font-size-step" id="rootFontSizeIncrease" aria-labelledby="rootFontSizePlusSymbol rootFontSizeLabel"><span id="rootFontSizePlusSymbol">+</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-section">
+                <h3 class="settings-section-title" id="engineSettingsHeading"><i class="bi bi-search" aria-hidden="true"></i><span data-i18n="engines.summary">Search engines</span></h3>
+                <div class="engine-settings-chips" id="engineSettingsChips" role="group" aria-labelledby="engineSettingsHeading"></div>
+                <p id="engineSettingsEmpty" data-i18n="engine.empty" hidden>No search engines configured.</p>
+            </div>
+            <div class="settings-version" id="settingsVersion">SHIS · v1.8.99</div>
+        </div>
+        
+    </div>
+
+
+    <dialog class="camera-dialog" id="cameraDialog" aria-labelledby="cameraDialogTitle">
+        <div class="camera-dialog-content">
+            <div class="camera-dialog-heading">
+                <h2 id="cameraDialogTitle" data-i18n="camera.heading">Take a photo</h2>
+                <button type="button" class="utility-btn camera-close-btn" id="cameraCloseBtn" aria-label="Close camera" data-i18n-aria-label="camera.close">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+            <video class="camera-preview" id="cameraVideo" autoplay muted playsinline hidden aria-label="Live camera preview" data-i18n-aria-label="camera.preview"></video>
+            <div class="camera-error" id="cameraError" role="alert" hidden></div>
+            <div class="camera-dialog-actions">
+                <button type="button" class="utility-btn" id="cameraCancelBtn" data-i18n="camera.cancel">Cancel</button>
+                <button type="button" class="action-btn primary" id="cameraCaptureBtn" disabled>
+                    <i class="bi bi-camera" aria-hidden="true"></i><span data-i18n="camera.capture">Take photo</span>
+                </button>
+            </div>
+        </div>
+    </dialog>
+    <input type="file" id="fileInput" accept="image/*,.svg,.ico,image/svg+xml,image/x-icon,image/vnd.microsoft.icon,video/*" multiple aria-label="Choose images or a video" data-i18n-aria-label="file.choose">
+
+    <script src="./assets/bootstrap.bundle.min.js?v=1.8.99" defer></script>
+    <script src="./app-core.js"></script>
+    <script src="./i18n.js"></script>
+    <script type="module" src="./app.js?v=1.8.99"></script>
+</body>
+</html>

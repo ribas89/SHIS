@@ -1,0 +1,12 @@
+Offline dashboard assets
+========================
+bootstrap.min.css          Bootstrap 5.3.3: MIT License
+bootstrap.bundle.min.js    Bootstrap 5.3.3: MIT License
+bootstrap-icons.min.css   Bootstrap Icons 1.13.1: MIT License
+bootstrap-icons.woff2     Bootstrap Icons 1.13.1 font: MIT License
+
+All assets are served from this directory. The UI does not load Bootstrap,
+icon fonts, or web fonts from a CDN. Typography uses Bootstrap's system
+font stack; icon glyphs are provided by the local Bootstrap Icons font.
+
+Upstream projects: https://getbootstrap.com/ and https://icons.getbootstrap.com/

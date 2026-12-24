@@ -1,0 +1,18 @@
+{
+  "id": "iqdb_sankaku",
+  "name": "IQDB Sankaku",
+  "host": "sankaku.iqdb.org",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "art-similar"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://sankaku.iqdb.org/",
+  "enabled": true,
+  "order": 110,
+  "icon": "sankaku.svg",
+  "urlTemplate": "https://sankaku.iqdb.org/?url={url}"
+}

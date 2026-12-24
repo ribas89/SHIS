@@ -1,145 +1,227 @@
-![ImageXpert private reverse image search workspace](assets/marketing/hero.png)
+# GitHub repositories are now mirror only
 
-# ImageXpert
+Due to recent changes in GitHub's direction, development has migrated to: https://git.ribas89.co.uk/
 
-[![Version](https://img.shields.io/badge/version-v1.3.1-2ee6ad)](https://github.com/SysAdminDoc/ImageXpert/releases/tag/v1.3.1) [![License](https://img.shields.io/badge/license-MIT-69d6ff)](LICENSE) [![Platform](https://img.shields.io/badge/platform-web%20%7C%20browser-8da7b8)](https://sysadmindoc.github.io/ImageXpert/)
+Have a issue/question? https://link.ribas89.co.uk/ask
 
-<p align="center">
-  <a href="https://ko-fi.com/X8K126YVER">
-    <img height="42" src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy me a coffee on Ko-fi" />
-  </a>
-</p>
+
+Thank you for your support ❤️!
 
 <p align="center">
-  <sub><em>If this project helps you, a coffee helps me keep working on it.</em></sub>
+  <img src="frontend/assets/shis-logo.svg" alt="SHIS logo" width="150">
 </p>
 
-[Open ImageXpert](https://sysadmindoc.github.io/ImageXpert/) · [Download the latest release](https://github.com/SysAdminDoc/ImageXpert/releases/latest) · [See what's changed](CHANGELOG.md)
+<h1 align="center">SHIS - Self-Hosted Image Search</h1>
 
-ImageXpert is a private reverse image search workspace that runs in your browser. Drop in a photo, inspect its local fingerprints, then choose where to search. The original file stays on your device unless you explicitly authorize a temporary public upload.
+<p align="center">
+  Search for images across the web, extract frames from videos and animations, inspect and remove EXIF data.
+</p>
 
-No account. No server to maintain. Nothing gets uploaded behind your back.
+## What can you do with SHIS?
 
-## Why use it?
+SHIS gives you one place to inspect media, protect image privacy and prepare images for reverse image search.
 
-- Search 12 services from one review queue, including Google Lens, Yandex, Bing, TinEye, SauceNAO, TraceMoe, and IQDB.
-- Calculate SHA-256, pHash, and dHash locally before anything leaves the browser.
-- Review batches, spot likely duplicates, crop a region, or extract frames from a short video.
-- Save investigations as portable case files. Searchable history and settings stay in browser storage.
-- Send an image from the right-click menu with the Chrome, Edge, or Firefox companion.
-- Work in English or Spanish. ImageXpert is also installable as a PWA and keeps its local shell available offline.
+- **Search the web for an image.** Send an image to multiple reverse-image-search engines, including Google Lens, Bing, Yandex, TinEye, SauceNAO, ASCII2D, IQDB, TraceMoe and PimEyes.
+- **Inspect EXIF metadata.** See available camera details, timestamps, software information and other embedded metadata.
+- **Visualize GPS information.** When an image contains GPS coordinates, view its location on a map.
+- **Remove EXIF metadata.** Strip embedded metadata on the server and receive a cleaned image. Processing does not depend on the browser's image or canvas implementation.
+- **Extract a frame from a video.** Select a moment from supported videos and use the extracted frame for reverse image search.
+- **Choose a frame from an animation.** Browse GIF and animated WebP frames and extract the one you want to search.
+- **Edit an image before searching.** Crop, rotate, flip and resize the image using the built-in image tools.
+- **Import media from your device or a URL.** SHIS accepts local uploads and remote media links.
 
-## See the workflow
+## Screenshots
 
-These are real ImageXpert screens. The bridge photo and example case records are synthetic demo data created for the screenshots. No outside search provider received the image.
+![Screenshot 1](screenshots/screenshot-1.png)
+![Screenshot 2](screenshots/screenshot-2.png)
+![Screenshot 3](screenshots/screenshot-3.png)
+![Screenshot 4](screenshots/screenshot-4.png)
+![Screenshot 4](screenshots/screenshot-5.png)
 
-### Inspect before searching
+## How it works
 
-![ImageXpert local image analysis with hashes and preprocessing](assets/screenshots/analysis.png)
+The browser handles the interface, preview and image-selection tools. **Uploaded or imported media is sent to the SHIS backend**, where it is inspected and temporarily stored.
 
-ImageXpert reads file facts and perceptual hashes locally. Rotate, crop, trim a caption strip, or select a specific region before sending a search.
+SHIS serves the hosted media from its own `/media/` endpoint. Reverse-image-search engines receive that hosted URL, so they can retrieve the image themselves. This removes the need to depend on a separate image-hosting service.
 
-### Choose each destination
-
-![ImageXpert per-engine reverse search dispatch queue](assets/screenshots/dispatch-queue.png)
-
-Each engine gets its own queue entry and status. Manual-only services are clearly marked, so a blocked popup or unsupported handoff never disappears silently.
-
-### Keep useful investigations nearby
-
-![ImageXpert searchable history and privacy settings](assets/screenshots/history-settings.png)
-
-History, cases, language, and custom engines live in the same workspace. Metadata-only history export removes URLs, thumbnails, filenames, and query text.
-
-## Privacy model
-
-| Mode | What leaves your device | When to use it |
-| --- | --- | --- |
-| Local file | Nothing | Hashing, duplicate review, preprocessing, C2PA inspection, and case work |
-| Public image URL | The URL is sent to the engines you select | The image is already public and directly reachable |
-| Temporary upload | Your processed image is uploaded to `litterbox.catbox.moe` for one hour, then its public URL is sent only to approved engines | A provider needs a reachable URL and you're comfortable sharing the file |
-
-Local-only mode is the default. Temporary upload consent lasts for the current browser session and names the engines that will receive the link. Expired links can't be redispatched.
-
-## Start using ImageXpert
-
-The hosted app needs no install:
-
-**[Open ImageXpert](https://sysadmindoc.github.io/ImageXpert/)**
-
-To run it from a local checkout:
-
-```bash
-python -m http.server 8765
+```text
+Your device or a media URL
+          |
+          v
+     SHIS frontend
+          |
+          v
+      Go backend
+      |       |
+      |       +--> Inspect or remove EXIF
+      |       +--> Extract video / animation frames
+      |       +--> Temporarily host the media
+      |
+      v
+  Hosted media URL
+          |
+          v
+ Reverse image-search engines
 ```
 
-Then open `http://127.0.0.1:8765/`. `index.html` is the app entry point. The older `ImageXpert.html` address remains as a redirect for saved bookmarks.
+Media is temporary:
 
-## Browser companions
+- The default storage backend keeps uploads in RAM.
+- You can switch to disk storage if you want media written to a mounted directory.
+- Hosted media is automatically removed after the configured retention period.
+- The default upload lifetime is one hour.
 
-The companions add **Send image to ImageXpert** to the browser's image context menu. They don't inject scripts into pages, read browsing history, or collect analytics.
+The search engines must be able to access the hosted media URL. If SHIS is behind a reverse proxy, make sure the `/media/` route is reachable by the search engines.
 
-### Chrome and Edge
+## Supported media
 
-1. Download `ImageXpert-Chrome-v1.3.1.zip` or `ImageXpert-Edge-v1.3.1.zip` from the [v1.3.1 release](https://github.com/SysAdminDoc/ImageXpert/releases/tag/v1.3.1).
-2. Extract the archive to a permanent folder.
-3. Open the browser's extensions page and enable **Developer mode**.
-4. Choose **Load unpacked**, then select the extracted folder.
+**Images**
 
-Chrome users can also install the self-hosted `ImageXpert-Chrome-v1.3.1.crx`. The ZIP remains the primary package because Chrome may restrict direct CRX installs outside managed environments.
+JPEG, PNG, GIF, WebP, BMP, TIFF, AVIF, HEIC and ICO.
 
-### Firefox
+**Animations**
 
-On Firefox 142 or newer, download `ImageXpert-Firefox-v1.3.1.zip`, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `manifest.json` from the extracted archive. Firefox removes temporary add-ons when the browser closes.
+- GIF frame selection and extraction.
+- Animated WebP normalization and frame selection.
 
-## MediaHunter userscript
+**Video**
 
-`MediaHunter_Lite.user.js` adds a small media collection panel to supported stock and reference sites. Install the versioned file from the [latest release](https://github.com/SysAdminDoc/ImageXpert/releases/latest) with Tampermonkey or another compatible userscript manager.
+- MP4, M4V, MOV and WebM.
+- HLS media playlists (`.m3u8`)
 
-<details>
-<summary>MediaHunter userscript permissions</summary>
+## Reverse image-search engines
 
-The script uses storage for its local queue and preferences, opens selected results in new tabs, copies links on request, and downloads files you choose. Network access is limited to the supported source domains listed in the script header. Requests use anonymous mode, and the script doesn't transmit cookies through its download helper.
+SHIS includes configuration for these engines:
 
-</details>
+| Engine | Search type |
+|---|---|
+| Google Lens | General and product search |
+| Bing | General, product and text-context search |
+| Yandex | General and similar images |
+| TinEye | Exact matches |
+| SauceNAO | Image source search |
+| ASCII2D | Artwork search |
+| IQDB | Similar artwork |
+| IQDB Danbooru | Artwork search |
+| IQDB Gelbooru | Artwork search |
+| IQDB Sankaku | Artwork search |
+| TraceMoe | Anime frame search |
+| PimEyes | Face search (manual submission) |
 
-## Build and verify
+## Quick start with Docker Compose
 
-ImageXpert has no runtime dependencies. Packaging and tests use Node.js plus the Windows copy of bsdtar.
+Create a `compose.yaml` with the following content:
 
-```bash
-npm run package
-npm test
+```yaml
+services:
+  shis:
+    image: ghcr.io/ribas89/shis:latest
+    container_name: shis
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      APP_BIND_IP: "0.0.0.0"
+      APP_PORT: "8787"
+
+      # Temporary media storage: memory (default) or disk.
+      STORAGE_BACKEND: "memory"
+      UPLOAD_TTL_SECONDS: "3600"
+      MAX_UPLOAD_MB: "25"
+      MAX_VIDEO_MB: "50"
+      MEMORY_MAX_MB: "64"
+
+      # Optional: allow URL imports from these hosts and their subdomains.
+      TRUSTED_HOSTS: ""
+
+    volumes:
+      # SHIS creates its default settings, language and engine files here.
+      - ./config:/config
+
+      # If STORAGE_BACKEND is "disk", also mount persistent media storage:
+      # - ./uploads:/data/uploads
 ```
 
-Packaging produces the website archive, unpacked browser bundles, a verified CRX3 package, the versioned userscript, and SHA-256 checksums. The test suite exercises modules, release contracts, exact mobile widths, accessibility behavior, and the app in a real headless browser.
+On first startup, SHIS creates the configuration files inside `./config`.
 
-Engine URLs change occasionally. Check their current deterministic contracts with:
+You can mount this directory to change default settings, languages and engine configurations.
 
-```bash
-npm run check:engines
+### Using disk storage
+
+The default is RAM-only storage. To write uploaded media to disk, change:
+
+```yaml
+STORAGE_BACKEND: "disk"
 ```
 
-## C2PA support
+Then enable the media volume:
 
-ImageXpert includes a local-only adapter boundary for Content Credentials inspection. A deployment can provide `globalThis.ImageXpertC2PAAdapter` contract version `1` using `@contentauth/c2pa-web` 0.8.3 or newer. The adapter must run in a worker and support cancellation. ImageXpert reports signature validity separately from credential trust and won't fetch provenance code at runtime.
+```yaml
+volumes:
+  - ./config:/config
+  - ./uploads:/data/uploads
+```
 
-## Current limits
+The configured upload lifetime still applies to disk-stored media.
 
-- Reverse search providers control their own upload forms, rate limits, and popup behavior. ImageXpert can't guarantee that an external service accepts every dispatch.
-- Biometric search may be restricted where you live. Review local law and each provider's policy before using a face search engine.
-- C2PA inspection needs a compatible same-origin adapter. Without one, the app reports the feature as unavailable and continues normally.
-- The Firefox companion is distributed as an unsigned temporary add-on. Persistent installation requires Mozilla signing.
+## Environment variables
 
-## Project map
+All variables are optional. The values below are the application defaults.
 
-- `index.html`, `app.css`, and `app.js` contain the dependency-free browser app.
-- `modules/` holds the controllers for media, dispatch, cases, history, settings, uploads, and provenance.
-- `extension/` contains the MV3 browser companions.
-- `MediaHunter_Lite.user.js` is the optional userscript.
-- `scripts/` builds and verifies release packages locally.
-- `tests/` covers unit behavior, release contracts, and browser smoke checks.
+| Variable | Default | Description |
+|---|---:|---|
+| `APP_BIND_IP` | `0.0.0.0` | IP address the server listens on inside the container. |
+| `APP_PORT` | `8787` | HTTP port. |
+| `CONFIG_DIR` | `/config` | Directory containing settings, language and engine JSON files. |
+| `STORAGE_BACKEND` | `memory` | Temporary media storage: `memory` or `disk`. |
+| `UPLOAD_DIR` | `/data/uploads` | Media directory used when storage is set to `disk`. |
+| `UPLOAD_TTL_SECONDS` | `3600` | How long hosted media is retained before automatic cleanup. Minimum: 60 seconds. |
+| `MAX_UPLOAD_MB` | `25` | Maximum size of an uploaded image or other non-video file. |
+| `MAX_VIDEO_MB` | `50` | Maximum size of an uploaded or imported video. |
+| `MEMORY_MAX_MB` | `64` | Total media-memory budget when using `STORAGE_BACKEND=memory`. |
+| `TRUSTED_HOSTS` | *(empty)* | Comma-separated hostnames allowed to resolve to private IP addresses during remote media imports. Each entry also trusts its subdomains. |
+
+Example trusted hosts:
+
+```dotenv
+TRUSTED_HOSTS=example.com,media.example.net
+```
+
+Leave `TRUSTED_HOSTS` empty to allow public IP addresses only. Only add domains you control or explicitly trust.
+
+## Configuration files
+
+SHIS initializes its configuration on startup and keeps the validated configuration in memory. The files are stored under `CONFIG_DIR` ( `/config` in the Docker example):
+
+```text
+config/
+├── default_settings.json
+├── engines/
+│   ├── ascii2d.json
+│   ├── bing.json
+│   ├── google.json
+│   └── ...
+└── languages/
+    ├── en.json
+    ├── es.json
+    └── ...
+```
+
+- `default_settings.json` controls the initial interface defaults.
+- `languages/` contains the language names and translation dictionaries.
+- `engines/` contains the search-engine definitions and their settings.
+
+Edit these files to customize the installation. Restart the container after changing them so SHIS reloads the configuration.
+
+## Notes on privacy and hosting
+
+- Media imported into SHIS is stored by your own SHIS server for processing and search-engine access.
+- In RAM mode, media is lost when the container stops or restarts.
+- In disk mode, media is written to `UPLOAD_DIR` and removed by the expiration cleanup.
+- When you submit a search, the selected third-party search engine receives the hosted media URL. Its handling of that URL is governed by that provider's own policies.
+- EXIF removal creates a cleaned output; it does not change the original source file on your device.
+- Use HTTPS and appropriate access controls when exposing SHIS outside your private network.
 
 ## License
 
-ImageXpert is available under the [MIT License](LICENSE).
+SHIS is distributed under the MIT License. See [LICENSE](LICENSE).

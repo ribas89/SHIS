@@ -1,0 +1,20 @@
+{
+  "id": "bing",
+  "name": "Bing",
+  "host": "bing.com",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "general",
+    "products",
+    "text-context"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://www.bing.com/images/search?form=HDRSC3",
+  "enabled": true,
+  "order": 30,
+  "icon": "bing.svg",
+  "urlTemplate": "https://www.bing.com/images/search?view=detailv2&iss=sbi&form=SBIVSP&q=imgurl%3A{url}"
+}

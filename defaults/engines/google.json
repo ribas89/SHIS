@@ -1,0 +1,19 @@
+{
+  "id": "google",
+  "name": "Google Lens",
+  "host": "lens.google.com",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "general",
+    "products"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://lens.google.com/",
+  "enabled": true,
+  "order": 10,
+  "icon": "google-lens.svg",
+  "urlTemplate": "https://lens.google.com/uploadbyurl?url={url}"
+}

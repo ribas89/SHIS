@@ -1,0 +1,18 @@
+{
+  "id": "ascii2d",
+  "name": "ASCII2D",
+  "host": "ascii2d.net",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "art-source"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://ascii2d.net/",
+  "enabled": true,
+  "order": 60,
+  "icon": "ascii2d.svg",
+  "urlTemplate": "https://ascii2d.net/search/url/{url}"
+}

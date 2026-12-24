@@ -1,0 +1,17 @@
+{
+  "id": "pimeyes",
+  "name": "PimEyes",
+  "host": "pimeyes.com",
+  "input": "manual-only",
+  "dispatchMethod": "manual-only",
+  "privacyClass": "biometric-manual",
+  "capabilities": [
+    "face-search"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://pimeyes.com/en",
+  "enabled": true,
+  "order": 120,
+  "icon": "pimeyes.svg"
+}

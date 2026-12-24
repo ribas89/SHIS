@@ -1,0 +1,64 @@
+name: Publish SHIS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: shis-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish SHIS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate build context
+        shell: bash
+        run: |
+          test -f Dockerfile
+          test -f go.mod
+          test -f main.go
+          test -f frontend/assets/shis-logo.svg
+          test -f defaults/default_settings.json
+          compgen -G 'defaults/languages/*.json' > /dev/null
+          compgen -G 'defaults/engines/*.json' > /dev/null
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and publish latest image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/ribas89/shis:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          labels: |
+            org.opencontainers.image.title=SHIS
+            org.opencontainers.image.description=Self-hosted image search and inspection with EXIF tools and video frame extraction.
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.licenses=MIT
+
+      - name: Show published package
+        shell: bash
+        run: |
+          echo "Published ghcr.io/ribas89/shis:latest" >> "$GITHUB_STEP_SUMMARY"

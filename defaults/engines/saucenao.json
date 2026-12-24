@@ -1,0 +1,18 @@
+{
+  "id": "saucenao",
+  "name": "SauceNAO",
+  "host": "saucenao.com",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "art-source"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://saucenao.com/",
+  "enabled": true,
+  "order": 50,
+  "icon": "saucenao.svg",
+  "urlTemplate": "https://saucenao.com/search.php?db=999&url={url}"
+}

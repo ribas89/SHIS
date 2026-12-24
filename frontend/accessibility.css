@@ -1,0 +1,904 @@
+/*
+ * ImageXpert Lite: WCAG 2.2 AA accessibility layer.
+ * Loaded after app.css so the same rules apply across every frontend workflow.
+ */
+
+
+html {
+    font-size: var(--root-font-size, 100%);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+}
+
+body {
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Body copy and supporting information: avoid the very small legacy labels. */
+.preview-info,  
+.workflow-stage-description,  
+.upload-feedback,  
+.uploading-panel-title,  
+.workflow-stage-title,  
+.video-file-name,  
+.dispatch-status,  
+.settings-label,  
+.settings-desc,  
+.settings-version,  
+.settings-section-title,  
+.engine-picker-hint,  
+.engine-name,  
+.engine-meta,  
+.duplicate-review-header label,  
+.duplicate-review p,  
+.duplicate-group,  
+.hash-card strong,  
+.hash-card code,  
+.metadata-card strong,  
+.metadata-card .metadata-value,  
+.batch-item span,  
+.video-frame-feedback-copy strong,  
+.video-frame-feedback-copy > span,  
+.resize-dialog-heading p,  
+.resize-dialog-fields label,  
+.resize-lock-label,  
+.resize-dialog-error,  
+.gps-map-coordinates,  
+.gps-map-attribution,  
+.exif-status-badge,  
+.exif-delete-btn {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.utility-label,  
+.image-data-heading {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.action-btn,  
+.utility-btn,  
+.drop-method,  
+.engine-button,  
+.panel-close,  
+.gps-map-open-link {
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+
+.action-btn,  
+.utility-btn,  
+.drop-method,  
+.engine-button,  
+.panel-close,  
+.gps-map-open-link,  
+.drop-icon,  
+.preview-resize-handle {
+    border-color: var(--control-border);
+}
+
+.engine-button {
+    min-height: 3rem;
+}
+
+.engine-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.engine-meta {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* Form controls use visible boundaries, readable text, and comfortable targets. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),  
+select,  
+textarea {
+    min-height: 2.75rem;
+    border-color: var(--control-border);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+input[type="checkbox"],  
+input[type="radio"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    accent-color: var(--accent);
+    vertical-align: middle;
+}
+
+input[type="range"] {
+    min-height: 2.75rem;
+    accent-color: var(--accent);
+    touch-action: pan-y;
+}
+
+.context-input,  
+.locale-select,  
+.resize-dialog-fields input,  
+.duplicate-review-header input {
+    border-color: var(--control-border);
+}
+
+.duplicate-review-header input {
+    min-height: 2.75rem;
+    width: 4rem;
+    padding-inline: var(--space-1);
+    font-size: 1rem;
+}
+
+/* Links are distinguishable without relying on color alone. */
+a:not(.skip-link) {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+}
+
+a:not(.skip-link):hover {
+    text-decoration-thickness: 0.14em;
+}
+
+/* Strong keyboard focus, including custom resize and canvas controls. */
+button:focus-visible,  
+input:focus-visible,  
+select:focus-visible,  
+textarea:focus-visible,  
+a:focus-visible,  
+summary:focus-visible,  
+[tabindex]:focus-visible {
+    outline: .1875rem solid var(--focus-ring) !important;
+    outline-offset: .1875rem !important;
+    box-shadow: 0 0 0 .125rem var(--bg);
+}
+
+.drop-method:focus-visible,  
+button.drop-icon:focus-visible,  
+.locale-select:focus-visible,  
+.preview-resize-handle:focus-visible {
+    outline: .1875rem solid var(--focus-ring) !important;
+    outline-offset: .1875rem !important;
+    box-shadow: 0 0 0 .125rem var(--bg);
+}
+
+.toast {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.skip-link {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.preview-resize-handle {
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.preview-resize-handle::before {
+    inset: var(--space-1);
+}
+
+.panel-close {
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.exif-status-badge {
+    min-height: 2.5rem;
+}
+
+.exif-status-badge.has-exif {
+    color: var(--status-error);
+}
+
+.exif-status-badge.exif-error {
+    color: var(--attention);
+}
+
+.exif-delete-btn {
+    min-height: 2.75rem;
+}
+
+.gps-map-open-link {
+    min-height: 2.75rem;
+}
+
+/* Error and warning states keep AA text contrast in both themes. */
+.action-btn.danger {
+    color: var(--status-error);
+    border-color: var(--status-error);
+}
+
+.action-btn.danger .bi,  
+.toast.error > .bi {
+    color: var(--status-error);
+}
+
+.action-btn.danger:hover:not(:disabled) {
+    color: #ffffff;
+    background: var(--status-error-bg);
+    border-color: var(--status-error-bg);
+}
+
+.dispatch-status[data-status="blocked"],  
+.dispatch-status[data-status="failed"],  
+.dispatch-status[data-status="consent-required"] {
+    color: var(--status-error);
+}
+
+.workflow-stage[data-state="expired"] .workflow-stage-icon,  
+.workflow-stage[data-state="failed"] .workflow-stage-icon,  
+.video-frame-feedback[data-state="error"] .video-frame-feedback-icon,  
+.resize-dialog-error {
+    color: var(--status-error);
+}
+
+
+/* Layouts continue to work at 200% zoom and narrow 320 CSS-pixel viewports. */
+.main,  
+.intake-column,  
+.control-rail,  
+.image-data-panel,  
+.image-data-section,  
+.exif-info,  
+.panel-content,  
+.settings-section,  
+.video-frame-picker,  
+.gif-frame-picker {
+    min-width: 0;
+}
+
+.settings-actions {
+    flex-wrap: wrap;
+}
+
+.settings-actions > .utility-btn {
+    flex: 1 1 10rem;
+}
+
+.preview-buttons {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.preview-buttons .action-btn {
+    flex: 1 1 9rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding-inline: var(--space-1);
+    font-size: 0.875rem;
+    white-space: normal;
+}
+
+.preprocess-tools .action-btn,  
+.preprocess-history .action-btn,  
+.preprocess-recipes .action-btn {
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.resize-dialog-fields input,  
+.locale-select {
+    min-height: 2.75rem;
+}
+
+.resize-dialog-actions .action-btn {
+    min-height: 2.75rem;
+}
+
+.settings-row {
+    min-width: 0;
+}
+
+.locale-select {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    direction: ltr;
+    text-align: left;
+}
+.locale-select option { direction: ltr; text-align: left; }
+
+@media (max-width: 480px) {
+    .resize-dialog-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .settings-row {
+        align-items: stretch;
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+
+    .locale-select {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+    }
+
+    .settings-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .settings-actions > .utility-btn {
+        width: 100%;
+    }
+
+    .header-file-actions .action-btn {
+        min-height: 2.75rem;
+        padding-inline: var(--space-1);
+        font-size: 0.875rem;
+        white-space: normal;
+    }
+
+    .preview-buttons .action-btn {
+        flex-basis: 8rem;
+    }
+
+    .exif-status-badge {
+        min-height: 2.5rem;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .header-file-actions {
+        flex-wrap: wrap;
+    }
+
+    .header-file-actions .action-btn {
+        flex: 1 1 5.5rem;
+    }
+
+    .drop-content {
+        padding-inline: var(--space-2);
+    }
+
+    .engines-bar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .engine-button {
+        grid-template-columns: 1.25rem minmax(0, 1fr);
+    }
+
+    .engine-meta {
+        display: none;
+    }
+}
+
+/* Respect system accessibility preferences. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,  
+    *::before,  
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --border: var(--border-strong);
+    }
+
+    .action-btn,  
+    .utility-btn,  
+    .drop-method,  
+    .engine-button,  
+    .panel-close,  
+    input,  
+    select,  
+    textarea,  
+    .gps-map-open-link {
+        border-width: .125rem;
+    }
+}
+
+@media (forced-colors: active) {
+    :focus-visible {
+        outline: .1875rem solid Highlight !important;
+        outline-offset: .1875rem !important;
+        box-shadow: none !important;
+    }
+
+    button,  
+    input,  
+    select,  
+    textarea,  
+    .drop-zone,  
+    .engine-picker,  
+    .utility-panel,  
+    .dispatch-panel,  
+    .exif-card,  
+    .metadata-card,  
+    .hash-card {
+        border-color: ButtonText;
+    }
+
+    a {
+        color: LinkText;
+    }
+
+    .action-btn.primary,  
+    .action-btn.danger:hover:not(:disabled) {
+        forced-color-adjust: auto;
+        border: .0625rem solid ButtonText;
+    }
+}
+
+/* Catch any present or future native controls not covered by a component class. */
+button,  
+[role="button"],  
+summary {
+    min-height: 2.75rem;
+    font-family: inherit;
+}
+
+button,  
+input,  
+select,  
+textarea {
+    font-family: inherit;
+}
+
+/* Semantic section headings retain the existing visual hierarchy. */
+h2.image-data-heading {
+    margin: 0 0 var(--space-2);
+}
+
+.image-data-heading-row h2.image-data-heading,  
+.gps-map-header h2.image-data-heading {
+    margin: 0;
+}
+
+h2.utility-label {
+    margin: 0;
+}
+
+.settings-section-title {
+    margin: 0 0 var(--space-2);
+}
+
+.dispatch-header h2.dispatch-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 720;
+    line-height: 1.4;
+}
+
+.dispatch-header h2.dispatch-heading .bi {
+    color: var(--accent-text, var(--accent));
+}
+
+.duplicate-review-header h2.duplicate-heading {
+    margin: 0 auto 0 0;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.gps-map-attribution a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+}
+
+.uploading-panel-title {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.engine-picker-heading h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 720;
+    letter-spacing: -0.02em;
+}
+
+input[aria-invalid="true"],  
+select[aria-invalid="true"],  
+textarea[aria-invalid="true"] {
+    border-color: var(--status-error) !important;
+}
+
+/* Image and EXIF metadata: clear label/value hierarchy in both themes. */
+.hash-card strong,  
+.metadata-card strong,  
+.exif-card strong {
+    font-weight: 500;
+}
+
+.hash-card code,  
+.metadata-card .metadata-value,  
+.exif-card .exif-value {
+    font-weight: 500;
+}
+
+
+/* Property: value presentation, lighter labels and stronger values in both themes. */
+html:root .hash-card strong,
+html:root .metadata-card strong,
+html:root .exif-card strong {
+    color: var(--metadata-label);
+    font-weight: 500;
+    text-transform: none;
+}
+html:root .hash-card code,
+html:root .metadata-card .metadata-value,
+html:root .exif-card .exif-value {
+    color: var(--metadata-value);
+    font-weight: 600;
+}
+.info-separator {
+    color: var(--text-muted);
+    font-weight: 500;
+    opacity: 1;
+}
+
+
+/* WCAG 2.2 AA reinforcement: links, component boundaries and interactive states. */
+a:not(.skip-link) {
+    color: var(--link-color);
+}
+
+a:not(.skip-link):visited {
+    color: var(--link-color);
+}
+
+.action-btn,  
+.utility-btn,  
+.drop-method,  
+.engine-button,  
+.panel-close,  
+.gps-map-open-link,  
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),  
+select,  
+textarea,  
+.drop-zone,  
+.preview-resize-handle,  
+.exif-tags-accordion {
+    border-color: var(--control-border);
+}
+
+
+/* Keep focus visible on custom keyboard-operable surfaces and native controls. */
+.drop-zone:focus-visible,  
+.exif-tags-accordion > summary:focus-visible,  
+[contenteditable="true"]:focus-visible {
+    outline: .1875rem solid var(--focus-ring) !important;
+    outline-offset: .1875rem !important;
+    box-shadow: 0 0 0 .125rem var(--bg);
+}
+
+/* Ensure text selection remains visible in both color schemes. */
+::selection {
+    color: var(--bg);
+    background: var(--accent);
+}
+
+/* Avoid color-only state communication: pair status color with the existing text/icon. */
+.workflow-stage[data-state="ready"] .workflow-stage-icon,  
+.workflow-stage[data-state="expired"] .workflow-stage-icon,  
+.workflow-stage[data-state="failed"] .workflow-stage-icon,  
+.video-frame-feedback[data-state="error"] .video-frame-feedback-icon {
+    border-width: .125rem;
+}
+
+/* Keep secondary interface copy comfortably readable without relying on zoom. */
+small,  
+.small,  
+.metadata-card span,  
+.workflow-stage-reset,  
+.exif-tags-count,  
+.header-file-actions .action-btn {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Compact Firefox-style interface size control. */
+.settings-font-size-control {
+    display: flex;
+    align-items: stretch;
+    align-self: flex-start;
+    width: max-content;
+    direction: ltr;
+    border: .0625rem solid var(--control-border);
+    border-radius: .5rem;
+    background: var(--field-bg);
+}
+
+.settings-font-size-control .font-size-input {
+    flex: 0 0 5rem;
+    width: 5rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: .25rem;
+    margin: 0;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--text);
+    background: var(--field-bg);
+    border: 0;
+    border-inline: .0625rem solid var(--control-border);
+    border-radius: 0;
+    appearance: textfield;
+}
+
+.font-size-input::-webkit-inner-spin-button,
+.font-size-input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.font-size-step {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: .4375rem;
+    color: var(--text);
+    background: var(--button-bg);
+    font: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.font-size-step:hover { background: var(--surface); }
+.font-size-step:focus-visible, .font-size-input:focus-visible {
+    outline-offset: -.1875rem;
+}
+
+/* Positive feedback uses semantic green rather than the SHIS gold brand accent. */
+.workflow-stage[data-state="ready"] .workflow-stage-icon {
+    color: var(--status-success);
+    border-color: color-mix(in srgb, var(--status-success) 38%, var(--border));
+    background: color-mix(in srgb, var(--status-success) 9%, var(--surface));
+}
+
+.exif-status-badge.no-exif {
+    border-color: color-mix(in srgb, var(--status-success) 42%, var(--border));
+    background: color-mix(in srgb, var(--status-success) 8%, var(--surface));
+    color: var(--status-success);
+}
+
+/* Icon-first search provider grid: responsive tiles with names revealed on hover/focus. */
+.engines-bar {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr));
+    gap: var(--space-1);
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+    padding: var(--space-2);
+    max-height: none;
+    overflow: visible;
+}
+
+.engine-button {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    padding: var(--space-half);
+    overflow: hidden;
+    isolation: isolate;
+    border: .0625rem solid var(--border);
+    border-radius: .75rem;
+    background: var(--button-bg);
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+    transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+
+.engine-button .engine-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: var(--space-half);
+    object-fit: contain;
+    font-size: 2.1rem;
+    line-height: 1;
+    transition: opacity .16s ease, transform .16s ease;
+}
+
+.engine-button::after {
+    content: attr(data-engine-name);
+    position: absolute;
+    inset: .1875rem;
+    display: grid;
+    place-items: center;
+    padding: .35rem;
+    border: .0625rem solid rgba(221, 174, 76, .3);
+    border-radius: .55rem;
+    background: var(--surface-raised);
+    color: var(--text);
+    font-size: .84rem;
+    font-weight: 760;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    opacity: 0;
+    transform: scale(.96);
+    pointer-events: none;
+    transition: opacity .14s ease, transform .14s ease;
+}
+
+.engine-button:hover:not([aria-disabled="true"]),  
+.engine-button:focus-visible,  
+.engine-button:focus,  
+.engine-button:active {
+    border-color: var(--accent);
+    background: var(--surface-soft);
+    transform: translateY(-.0625rem);
+}
+
+.engine-button:hover::after,  
+.engine-button:focus::after,  
+.engine-button:active::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.engine-button:hover .engine-icon,  
+.engine-button:focus .engine-icon,  
+.engine-button:active .engine-icon {
+    opacity: .12;
+    transform: scale(.9);
+}
+
+.engine-button:focus-visible {
+    outline: .1875rem solid var(--focus-ring);
+    outline-offset: .125rem;
+    z-index: 2;
+}
+
+.engine-button[aria-disabled="true"] {
+    opacity: .42;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.engine-button[aria-disabled="true"]::after {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .engine-button,  
+    .engine-button .engine-icon,  
+    .engine-button::after {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .engine-button::after {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .engine-button:focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+/* SHIS 1.8.59: matching square corner controls and consistent file actions. */
+.preview-resize-handle,  
+.preview-close-btn {
+    box-sizing: border-box;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    aspect-ratio: 1;
+}
+
+.preview-close-btn {
+    padding: 0;
+    border-radius: .4375rem;
+    line-height: 1;
+}
+
+.file-operations-actions .file-operation-btn {
+    min-height: 2.75rem;
+    height: 2.75rem;
+    justify-content: center;
+    padding: .5rem .75rem;
+    font-size: .8rem;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.file-operations-actions .file-operation-btn > .bi {
+    width: 1rem;
+    height: 1rem;
+    flex-basis: 1rem;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* Compact destructive feedback action, distinct from full-size file buttons. */
+.feedback-exif-controls .exif-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    min-height: 2.75rem;
+    padding: .375rem .75rem;
+    border: .0625rem solid color-mix(in srgb, var(--status-error) 35%, var(--border));
+    border-radius: 62.4375rem;
+    background: var(--danger-soft);
+    color: var(--status-error);
+    font-size: .8rem;
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.feedback-exif-controls .exif-delete-btn > .bi {
+    flex: 0 0 auto;
+    font-size: 1rem;
+    line-height: 1;
+    color: currentColor;
+}
+.feedback-exif-controls .exif-delete-label { min-width: 0; font: inherit; }
+.feedback-exif-controls .exif-delete-btn:hover:not(:disabled),
+.feedback-exif-controls .exif-delete-btn:active:not(:disabled) {
+    background: var(--status-error-bg);
+    color: #fff;
+    border-color: var(--status-error-bg);
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .feedback-exif-controls .exif-delete-btn { transition: none; }
+}
+@media (forced-colors: active) {
+    .feedback-exif-controls .exif-delete-btn { border-color: ButtonText; }
+}

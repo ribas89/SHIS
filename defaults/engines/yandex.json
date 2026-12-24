@@ -1,0 +1,19 @@
+{
+  "id": "yandex",
+  "name": "Yandex",
+  "host": "yandex.com",
+  "input": "url-or-manual",
+  "dispatchMethod": "url-template",
+  "privacyClass": "remote-url",
+  "capabilities": [
+    "general",
+    "similar"
+  ],
+  "state": "active",
+  "lastVerified": "2026-07-29",
+  "manualUrl": "https://yandex.com/images/",
+  "enabled": true,
+  "order": 20,
+  "icon": "yandex.svg",
+  "urlTemplate": "https://yandex.com/images/search?rpt=imageview&url={url}"
+}
